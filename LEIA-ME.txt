@@ -1,0 +1,36 @@
+AGENDADOR DE ENERGIA — Windows 10
+
+O QUE ESTE PROJETO FAZ
+- Agenda desligamento ou reinicialização em uma data e hora específicas.
+- Usa encerramento forçado (/f): fecha aplicativos sem pedir confirmação.
+- Exibe avisos em janelas aos 60 e 30 minutos antes da execução.
+- Exibe cronômetro regressivo de 02:00 a 00:00, com botão para cancelar o agendamento.
+- Cria tarefas independentes no Agendador de Tarefas do Windows.
+- As tarefas permanecem ativas mesmo depois que o aplicativo é fechado.
+- Permite visualizar e cancelar os agendamentos criados por este aplicativo.
+- Não altera a tarefa existente chamada "Desligar PC".
+
+COMO GERAR O EXECUTÁVEL
+1. Em um PC com Windows 10, instale Python 3 em https://www.python.org/downloads/windows/
+   Durante a instalação, marque "Add Python to PATH".
+2. Dê dois cliques em build.bat e aguarde.
+3. O arquivo "Agendador de Energia.exe" será criado na pasta dist.
+
+COMO CRIAR O INSTALADOR
+1. Instale o Inno Setup: https://jrsoftware.org/isinfo.php
+2. Abra instalador.iss no Inno Setup.
+3. Clique em Compile.
+4. O instalador será criado na pasta installer.
+
+IMPORTANTE
+- O aplicativo solicita privilégios de administrador para registrar tarefas como SYSTEM.
+- O computador precisa estar ligado na hora programada. Se estiver desligado, a tarefa
+  poderá iniciar quando o Windows voltar, devido à opção "StartWhenAvailable".
+- Para desligar/reiniciar no horário exato, o Windows precisa estar em execução.
+- ATENÇÃO: o encerramento forçado fecha aplicativos sem confirmação. Dados não salvos podem ser perdidos.
+- O Windows mantém seus processos essenciais; o app não tenta matar todos os processos do sistema.
+- Os avisos e o cronômetro precisam de uma sessão do Windows aberta e do usuário conectado. Se o usuário não estiver conectado, as tarefas principais ainda poderão executar, mas os avisos visuais podem não aparecer.
+- Salve seus arquivos antes do horário agendado.
+- O app não cancela nem modifica tarefas que não tenham o prefixo AgendadorEnergia_.
+- Para cancelar um desligamento que já começou a contagem, use shutdown.exe /a
+  (somente enquanto a contagem ainda estiver ativa).
